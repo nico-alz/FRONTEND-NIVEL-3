@@ -1,0 +1,214 @@
+/* index.css - Migaja React Edition */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --primary-coral: #1A7F6E;     
+  --accent-peach: #2196A6;       
+  --accent-gold: #E0F4F1;        
+  --success-green: #27AE60;     
+  --text-dark: #1B2B3A;          
+  --text-muted: #5A7184;         
+  --bg-main: #F4FAFA;            
+  --bg-card: #FFFFFF;
+  --border-color: #DFF0EE;
+  --font-headings: 'Poppins', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --shadow-md: 0 10px 15px -3px rgba(26,127,110,0.07);
+  --transition-organic: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ===== APP LAYOUT ===== */
+.app-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  background: linear-gradient(180deg, #1A7F6E 0%, #2196A6 100%);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-headings);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 3rem;
+  padding-left: 0.5rem;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+  transition: var(--transition-organic);
+  text-decoration: none;
+}
+
+.nav-item svg { width: 20px; height: 20px; }
+
+.nav-item:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.nav-item.active { background: rgba(255,255,255,0.25); color: #fff; font-weight: 600; }
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-main);
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  height: 72px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.burger-btn {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary-coral);
+}
+
+.header-actions { display: flex; align-items: center; gap: 1rem; }
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.user-name { font-weight: 600; font-size: 0.9rem; color: var(--text-dark); }
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  min-width: 180px;
+  padding: 0.5rem;
+  z-index: 1000;
+  display: none;
+}
+
+.user-dropdown.show { display: block; }
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: background 0.2s;
+}
+
+.dropdown-item:hover { background: var(--bg-main); }
+.dropdown-item.danger { color: #EE6055; }
+.dropdown-divider { height: 1px; background: var(--border-color); margin: 0.4rem 0; }
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===== SIDEBAR OVERLAY ===== */
+.sidebar-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 99;
+}
+
+/* ===== GASTO CARD HOVER ===== */
+.gasto-card-item:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .app-layout { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    width: 260px;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.active { left: 0; }
+  .burger-btn { display: block; }
+
+  .main-content { padding: 1.25rem; }
+  .app-header { padding: 0 1rem; height: 60px; }
+  .user-name { display: none; }
+}
+
+@media (max-width: 480px) {
+  .main-content { padding: 1rem 0.75rem; }
+}
